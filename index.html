@@ -250,6 +250,7 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 /* GAME MODE LAUNCHER */
 .mode-select{width:min(720px,100%);max-height:min(88dvh,850px);overflow-y:auto}.mode-select h2{margin-bottom:8px}.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}.mode-card{min-height:112px!important;display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;text-align:left;gap:4px 10px;padding:13px!important;border:1px solid #6c91b955!important;border-radius:12px!important;background:linear-gradient(145deg,#10213b,#0a1225)!important}.mode-card>span{grid-row:1/3;font-size:27px}.mode-card b{font-size:12px;letter-spacing:1px;color:#e8faff}.mode-card small{font-size:10px;line-height:1.4;color:#9bb4d1}.mode-card.selected{border-color:#6cecff!important;box-shadow:0 0 0 1px #6cecff55,0 0 22px #30dfff22;background:linear-gradient(145deg,#143b56,#161c3c)!important}.mode-difficulty{padding:13px;border:1px solid #7e9bc044;border-radius:12px;background:#081326aa}.mode-difficulty>b{font-size:11px;letter-spacing:2px;color:#9ec8e9}.mode-difficulty .actions{margin:8px 0}.mode-difficulty small{font-size:10px;color:#8da8c6}.mode-actions{margin-top:14px}.mode-actions button{flex:1}@media(max-width:520px){.mode-grid{grid-template-columns:1fr;gap:8px}.mode-card{min-height:82px!important}.mode-select{max-height:86dvh;padding:14px}.mode-actions{position:sticky;bottom:-14px;padding:10px 0;background:linear-gradient(transparent,#080e20 20%)}}
 
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 /* Menu principal organisé en catégories repliables */
 #menu .menu-group-toggle{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:12px 14px;background:linear-gradient(105deg,#102b48,#21183e);border-color:#65eaff66;font-size:11px;letter-spacing:.7px}
 #menu .menu-group-toggle span{font-size:18px;color:#8ff6ff}
@@ -357,13 +358,27 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 let W=1,H=1,D=1,frame=0,raf=0,last=0,performanceMode=false,eventClock=0,eventBannerUntil=0,eventBanner='',slowUntil=0;
-function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);D=Math.min(devicePixelRatio||1,1);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);ctx.imageSmoothingEnabled=true}
+function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);D=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2200000/Math.max(1,W*H)));canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);ctx.imageSmoothingEnabled=true}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize,{passive:true});resize();
 const fresh=()=>({wins:0,deaths:0,games:0,best:0,board:[],crystals:0,level:1,xp:0});
 let saved;try{saved=JSON.parse(localStorage.getItem('neonOverdriveV2'))}catch{saved=null}
 if(!saved){try{const backup=JSON.parse(localStorage.getItem('neonOverdriveBackup'));if(backup&&typeof backup==='object'&&!Array.isArray(backup))saved=backup}catch{}}
 if(!saved){let legacy={};try{legacy=JSON.parse(localStorage.getItem('neonOverdriveRecords'))||{}}catch{}saved={...fresh(),wins:legacy.wins||0,deaths:legacy.deaths||0,games:legacy.games||0,best:legacy.best||0,board:Array.isArray(legacy.leaderboard)?legacy.leaderboard:[],crystals:legacy.crystals||0};}
 saved={...fresh(),...saved,board:Array.isArray(saved.board)?saved.board:[],multiBoard:Array.isArray(saved.multiBoard)?saved.multiBoard:[]};saved.bestiary={normal:[0,0,0],bosses:[0,0,0,0,0,0,0,0],...(saved.bestiary||{})};saved.bestiary.normal=Array.isArray(saved.bestiary.normal)?saved.bestiary.normal:[0,0,0];saved.bestiary.bosses=Array.isArray(saved.bestiary.bosses)?saved.bestiary.bosses:[0,0,0,0,0,0,0,0];saved.relics=Array.isArray(saved.relics)?saved.relics:[];saved.secretClaims=Array.isArray(saved.secretClaims)?saved.secretClaims:[];saved.tournamentBoard=Array.isArray(saved.tournamentBoard)?saved.tournamentBoard:[];saved.omegaSeen=!!saved.omegaSeen;saved.difficulty=['easy','normal','extreme'].includes(saved.difficulty)?saved.difficulty:'normal';saved.secretShipUnlocked=!!saved.secretShipUnlocked;saved.skillTree={damage:0,rapid:0,fortune:0,...(saved.skillTree||{})};saved.pilot=saved.pilot||"striker";saved.shipTier=Math.max(0,Math.min(3,Number(saved.shipTier)||0));saved.weekly={week:null,progress:{kills:0,wave:1,boss:0},claimed:[],...(saved.weekly||{})};saved.stats={kills:0,bestWave:1,playMs:0,bestScore:0,...(saved.stats||{})};saved.achievementClaims=Array.isArray(saved.achievementClaims)?saved.achievementClaims:[];saved.dailyContracts={date:null,progress:{kills:0,wave:1,boss:0},claimed:[],...(saved.dailyContracts||{})};saved.ownedTrails=Array.isArray(saved.ownedTrails)?saved.ownedTrails:['cyan'];saved.unlockedShips=Array.isArray(saved.unlockedShips)?saved.unlockedShips:['vanguard','phantom','titan'];saved.chest=saved.chest||{lastOpen:null};saved.ownedCodes=Array.isArray(saved.ownedCodes)?saved.ownedCodes:[];saved.trail=saved.trail||'cyan';if(!saved.ownedTrails.includes('cyan'))saved.ownedTrails.push('cyan');
+ const finiteInt=(value,fallback=0)=>{const n=Number(value);return Number.isFinite(n)?Math.max(0,Math.floor(n)):fallback};
+ for(const key of ['wins','deaths','games','best','crystals','level','xp'])saved[key]=finiteInt(saved[key],key==='level'?1:0);
+ saved.board=saved.board.map(Number).filter(n=>Number.isFinite(n)&&n>=0).sort((a,b)=>b-a).slice(0,10);
+ saved.multiBoard=saved.multiBoard.map(Number).filter(n=>Number.isFinite(n)&&n>=0).sort((a,b)=>b-a).slice(0,10);
+ saved.tournamentBoard=saved.tournamentBoard.map(Number).filter(n=>Number.isFinite(n)&&n>=0).sort((a,b)=>b-a).slice(0,10);
+ saved.stats={...saved.stats,kills:finiteInt(saved.stats.kills),bestWave:Math.max(1,finiteInt(saved.stats.bestWave,1)),playMs:finiteInt(saved.stats.playMs),bestScore:finiteInt(saved.stats.bestScore)};
+ for(const key of ['damage','rapid','fortune'])saved.skillTree[key]=Math.min(5,finiteInt(saved.skillTree[key]));
+ saved.relics=[...new Set(saved.relics.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<=2))];
+ saved.ownedTrails=[...new Set(saved.ownedTrails.filter(k=>['cyan','violet','solar','emerald','rainbow'].includes(k)))];if(!saved.ownedTrails.includes('cyan'))saved.ownedTrails.unshift('cyan');
+ if(!saved.ownedTrails.includes(saved.trail))saved.trail='cyan';
+ saved.unlockedShips=[...new Set(saved.unlockedShips.filter(k=>['vanguard','phantom','titan','wraith','nova','sentinel','aurora','eclipse'].includes(k)))];for(const k of ['vanguard','phantom','titan'])if(!saved.unlockedShips.includes(k))saved.unlockedShips.push(k);
+ if(!saved.unlockedShips.includes(saved.ship))saved.ship='vanguard';
+ if(!['striker','engineer','guardian'].includes(saved.pilot))saved.pilot='striker';
+ if(!['cyan','violet','gold','green','pink'].includes(saved.shipColor))saved.shipColor='cyan';
 let crystals=Math.max(0,saved.crystals),level=Math.max(1,saved.level),xp=Math.max(0,saved.xp);
 const persist=()=>{saved.crystals=crystals;saved.level=level;saved.xp=xp;try{const snapshot=JSON.stringify(saved);localStorage.setItem('neonOverdriveBackup',snapshot);localStorage.setItem('neonOverdriveV2',snapshot)}catch{}};
 if((Number(saved.campaignVersion)||0)<2){const oldStage=Math.max(0,Number(saved.campaignStage)||0),bestWave=Math.max(1,Number(saved.stats?.bestWave)||1);saved.campaignStage=saved.omegaSeen?5:Math.max(oldStage>=3?4:oldStage===2?3:oldStage,bestWave>=20?4:bestWave>=15?3:bestWave>=10?2:bestWave>=5?1:0);saved.campaignVersion=2;}
@@ -664,8 +679,8 @@ window.addEventListener('keydown',e=>{
  const step=e.shiftKey?48:28,dx=(e.key==='ArrowRight'||'dD'.includes(e.key)?1:0)-(e.key==='ArrowLeft'||'aAqQ'.includes(e.key)?1:0);
  const dy=(e.key==='ArrowDown'||'sSzZ'.includes(e.key)?1:0)-(e.key==='ArrowUp'||'wW'.includes(e.key)?1:0);
  if(!dx&&!dy)return;
- const x=Math.max(24,Math.min(W-24,(player.tx??player.x)+dx*step));
- const y=Math.max(28,Math.min(H-28,(player.ty??player.y)+dy*step));
+ const distance=step/Math.hypot(dx,dy);const x=Math.max(24,Math.min(W-24,(player.tx??player.x)+dx*distance));
+ const y=Math.max(28,Math.min(H-28,(player.ty??player.y)+dy*distance));
  if(mode==='guest'){if(conn?.open)conn.send({type:'move',x,y});}
  else{player.tx=x;player.ty=y;}
 });
