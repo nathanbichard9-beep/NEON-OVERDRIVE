@@ -339,6 +339,22 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
+/* Bind the two entry buttons immediately so later menu initialization
+   cannot leave the landing screen or main launch button inert. */
+document.getElementById('landingPlay').addEventListener('click',()=>{
+ document.body.classList.remove('landing-state');
+ document.getElementById('landingPanel').classList.add('hidden');
+ document.getElementById('menu').classList.remove('hidden');
+ document.getElementById('overlay').classList.remove('hidden');
+});
+document.getElementById('start').addEventListener('click',()=>{
+ document.getElementById('menu').classList.add('hidden');
+ document.getElementById('missionSelectPanel').classList.remove('hidden');
+ document.getElementById('overlay').classList.remove('hidden');
+ const hint=document.getElementById('modeSelectHint');
+ if(hint)hint.textContent='Campagne : avance dans les secteurs et affronte les boss.';
+ document.querySelectorAll('[data-mode-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.modeChoice==='solo'));
+});
 let W=1,H=1,D=1,frame=0,raf=0,last=0,performanceMode=false,eventClock=0,eventBannerUntil=0,eventBanner='',slowUntil=0;
 function resize(){const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);D=Math.min(devicePixelRatio||1,1);canvas.width=Math.round(W*D);canvas.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0);ctx.imageSmoothingEnabled=true}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize,{passive:true});resize();
