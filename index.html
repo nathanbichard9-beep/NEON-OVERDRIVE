@@ -274,9 +274,8 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 <p class="menu-desc">Pilote ton intercepteur, traverse les vagues ennemies et bâtis ton arsenal. Chaque secteur te rapproche d'un boss plus dangereux.</p>
 <div class="menu-tags"><span>✦ SHOOT 'EM UP</span><span>⚡ VAGUES INFINIES</span><span>☠ BOSS</span></div>
 <div class="actions">
-<button id="storyStart">🎬 MODE HISTOIRE • CINÉMATIQUE</button><button class="primary" id="start">🚀 DÉMARRER LA MISSION <span>→</span></button><button id="survivalStart">♾️ MODE SURVIE INFINI</button>
-<button id="host">🌐 CRÉER UNE PARTIE</button>
-<button id="join">🔗 REJOINDRE UN CODE</button><button id="tournamentStart">⏱️ TOURNOI SOLO • 3 MIN</button><button id="bestiaryMenu">📖 BESTIAIRE</button><button id="relicMenu">💎 RELIQUES</button><button id="secretMenu">🕵️ MISSIONS SECRÈTES</button>
+<button class="primary" id="start">🚀 COMMENCER <span>→</span></button>
+<button id="bestiaryMenu">📖 BESTIAIRE</button><button id="relicMenu">💎 RELIQUES</button><button id="secretMenu">🕵️ MISSIONS SECRÈTES</button>
 <button id="baseMenu">🏛️ BASE SPATIALE</button><button id="weeklyMenu">📆 DÉFIS HEBDOMADAIRES</button><button id="profile">🏆 PROFIL & SCORES</button>
 <button id="missionsMenu">🎯 MISSIONS</button><button id="skillsMenu">🌟 TALENTS</button><button id="achievementsMenu">🏅 SUCCÈS</button><button id="dailyMissionsMenu">📅 DÉFIS DU JOUR</button>
 <button id="dailyMenu">🎁 DAILY REWARD</button><button id="chestMenu">🎁 COFFRE MYSTÈRE</button>
@@ -284,8 +283,7 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 <button id="trailShopMenu">✨ TRAÎNÉES</button>
 <button id="fleetMenu">🚀 VAISSEAUX</button>
 <button id="guideMenu">❔ GUIDE</button>
-</div>
-<div class="guideitem difficulty-picker"><b>⚙️ DIFFICULTÉ : <span id="difficultyLabel">NORMAL</span></b><div class="actions"><button data-difficulty="easy">FACILE</button><button data-difficulty="normal">NORMAL</button><button data-difficulty="extreme">EXTRÊME</button></div><small>Le réglage agit sur les ennemis et les récompenses.</small></div><div class="menu-audio"><span>♫ AUDIO</span><button id="music">♫ MUSIQUE : OFF</button><button id="musicDown" aria-label="Baisser le volume">−</button><span class="pill" id="musicVolume">43%</span><button id="musicUp" aria-label="Augmenter le volume">+</button></div>
+</div><div class="menu-audio"><span>♫ AUDIO</span><button id="music">♫ MUSIQUE : OFF</button><button id="musicDown" aria-label="Baisser le volume">−</button><span class="pill" id="musicVolume">43%</span><button id="musicUp" aria-label="Augmenter le volume">+</button></div>
 <p class="note" id="network">Mode solo prêt</p>
 </div>
 <div class="menu-art">
@@ -302,6 +300,7 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 <h2>COMMENT VEUX-TU JOUER ?</h2>
 <p>Choisis ton mode de jeu, puis règle la difficulté avant le lancement.</p>
 <div class="mode-grid">
+<button class="mode-card" data-mode-choice="story"><span>🎬</span><b>MODE HISTOIRE</b><small>Découvre la cinématique avant de lancer la campagne.</small></button>
 <button class="mode-card selected" data-mode-choice="solo"><span>🚀</span><b>CAMPAGNE</b><small>Progresse dans les secteurs et affronte les boss.</small></button>
 <button class="mode-card" data-mode-choice="survival"><span>♾️</span><b>SURVIE INFINIE</b><small>Enchaîne les vagues et tiens le plus longtemps possible.</small></button>
 <button class="mode-card" data-mode-choice="tournament"><span>🏆</span><b>TOURNOI SOLO</b><small>3 minutes pour faire le meilleur score.</small></button>
@@ -667,7 +666,7 @@ function beginStory(){storyIndex=0;renderStory();show('storyPanel')}
 function advanceStory(){if(storyIndex<storyScenes.length-1){storyIndex++;renderStory()}else startGame('solo')}
 $('storyStart').onclick=beginStory;$('storyNext').onclick=advanceStory;$('storySkip').onclick=()=>startGame('solo');
 
-$('start').onclick=()=>openModeSelect('solo');$('survivalStart').onclick=()=>openModeSelect('survival');$('shopMenu').onclick=()=>openShop('menu');$('hangar').onclick=()=>{if(playing){paused=true;openShop('game')}};
+$('start').onclick=()=>openModeSelect('solo');$('shopMenu').onclick=()=>openShop('menu');$('hangar').onclick=()=>{if(playing){paused=true;openShop('game')}};
 $('resume').onclick=()=>{if(shopReturn==='game'){$('overlay').classList.add('hidden');paused=false}else show('menu')};
 $('shopBack').onclick=()=>{if(shopReturn==='game'){$('overlay').classList.add('hidden');paused=false}else show('menu')};
 document.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.buy,lv=upgrades[k]||0,cost={repair:45,nova:90,drone:150+lv*100,rate:100+lv*65,power:125+lv*75,magnet:100+lv*60,arc:180+lv*140}[k];if(crystals<cost){$('shopMessage').textContent='Pas assez de cristaux.';return}if(k==='repair'&&hp>=100)return;if(k==='nova'&&!playing)return;crystals-=cost;if(k==='repair')hp=Math.min(maxHull(),hp+35);if(k==='nova'){enemies.forEach(e=>e.hp-=e.boss?35:999);enemies=enemies.filter(e=>e.hp>0);burst(player.x,player.y,'#6dfaff',40)}if(k==='drone'||k==='rate'||k==='power'||k==='magnet'||k==='arc')upgrades[k]++;persist();updateHud();openShop(shopReturn);$('shopMessage').textContent='Amélioration installée !'}));
@@ -788,13 +787,13 @@ $('musicUp').onclick=()=>{musicVolume=Math.min(100,musicVolume+5);refreshMusicVo
 refreshMusicVolume();
 $('performance').onclick=()=>{performanceMode=!performanceMode;shootingStars=[];particles=performanceMode?particles.slice(-35):particles;$('performance').textContent=performanceMode?'⚡ FLUIDITÉ : ÉCO':'⚡ FLUIDITÉ : MAX';$('performance').classList.toggle('primary',performanceMode)};
 $('music').onclick=()=>{try{buildSoundtrack();if(audio.state==='suspended')audio.resume();musicOn=!musicOn;musicGain.gain.setTargetAtTime(musicOn?.3*(musicVolume/100):0,audio.currentTime,.35);$('music').textContent=musicOn?'♫ MUSIQUE : ON':'♫ MUSIQUE : OFF'}catch{$('music').textContent='AUDIO INDISPONIBLE'}};
-$('tournamentStart').onclick=()=>openModeSelect('tournament');
+
 let selectedLaunchMode='solo';
-const modeDescriptions={solo:'Campagne : avance dans les secteurs et les chapitres.',survival:'Survie infinie : les vagues continuent jusqu’à la défaite.',tournament:'Tournoi solo : marque le plus de points en 3 minutes.',host:'Créer un salon : héberge une partie et partage ton code.',join:'Rejoindre : connecte-toi avec le code d’un autre joueur.'};
+const modeDescriptions={story:'Mode histoire : regarde la cinématique puis lance la campagne.',solo:'Campagne : avance dans les secteurs et les chapitres.',survival:'Survie infinie : les vagues continuent jusqu’à la défaite.',tournament:'Tournoi solo : marque le plus de points en 3 minutes.',host:'Créer un salon : héberge une partie et partage ton code.',join:'Rejoindre : connecte-toi avec le code d’un autre joueur.'};
 function openModeSelect(preset='solo'){selectedLaunchMode=preset;document.querySelectorAll('[data-mode-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.modeChoice===preset));$('modeSelectHint').textContent=modeDescriptions[preset];show('missionSelectPanel')}
 $('modeSelectBack').onclick=()=>show('menu');
 document.querySelectorAll('[data-mode-choice]').forEach(b=>b.addEventListener('click',()=>{selectedLaunchMode=b.dataset.modeChoice;document.querySelectorAll('[data-mode-choice]').forEach(x=>x.classList.toggle('selected',x===b));$('modeSelectHint').textContent=modeDescriptions[selectedLaunchMode]}));
-$('launchSelected').onclick=()=>{const chosen=selectedLaunchMode;if(chosen==='host'){$('host').click();return}if(chosen==='join'){$('join').click();return}startGame(chosen)};
+$('launchSelected').onclick=()=>{const chosen=selectedLaunchMode;if(chosen==='story'){beginStory();return}if(chosen==='host'){$('host').click();return}if(chosen==='join'){$('join').click();return}startGame(chosen)};
 
 function renderBestiary(){const normal=['Drone éclaireur','Char d’assaut','Intercepteur rapide'],boss=['Le Broyeur','Spectre','Pyroclaste','Oracle','Fureur','Léviathan','Omega','Nébula'];$('bestiaryList').innerHTML='<h3 style="color:var(--violet)">ENNEMIS</h3>'+normal.map((n,i)=>'<div class="mission-card"><div class="mission-top"><b>'+n+'</b><span class="mission-reward">'+(saved.bestiary.normal[i]||0)+' vaincus</span></div></div>').join('')+'<h3 style="color:var(--violet)">BOSS</h3>'+boss.map((n,i)=>'<div class="mission-card"><div class="mission-top"><b>'+n+'</b><span class="mission-reward">'+(saved.bestiary.bosses[i]||0)+' vaincus</span></div></div>').join('')}
 function renderRelics(){$('relicList').innerHTML=['Éclat solaire','Noyau abyssal','Prisme stellaire'].map((n,i)=>'<div class="mission-card"><div class="mission-top"><b>💎 '+n+'</b><span class="mission-reward">'+(saved.relics.includes(i)?'DÉCOUVERTE':'INCONNUE')+'</span></div><p>'+(saved.relics.includes(i)?'Bonus permanent : +5 % de cristaux.':'Trouve cette relique lors de tes combats.')+'</p></div>').join('');$('relicMessage').textContent=saved.relics.length+'/3 reliques • bonus total : +'+(saved.relics.length*5)+' % de cristaux'}
