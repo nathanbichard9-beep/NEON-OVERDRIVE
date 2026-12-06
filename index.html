@@ -282,6 +282,127 @@ body.landing-state #overlay{background:radial-gradient(ellipse at 50% 45%,#102d5
 #pilotNameHint{display:block;margin-top:5px;color:#8daac8;font-size:9px}
 #menu .menu-group-items button{min-width:0}
 @media(max-width:390px){#menu .menu-group-items{grid-template-columns:1fr 1fr}}
+
+/* DESKTOP REDESIGN — widescreen command interface */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  html,body{width:100%;height:100%;min-height:100%;overflow:hidden}
+  body{background:radial-gradient(ellipse at 50% -18%,#18385d 0,#091329 46%,#02050d 100%)}
+  #app{width:100%;max-width:1800px;height:100dvh;min-height:620px;margin:0 auto;padding:0;overflow:hidden}
+  header{height:64px;flex:0 0 64px;padding:0 30px;gap:24px;background:linear-gradient(90deg,#071326f5,#0b1730f0 55%,#11112cf5);border-bottom:1px solid #55eaff42;box-shadow:0 8px 30px #0005}
+  .logo{font-size:23px;letter-spacing:3.5px}
+  .stats{gap:26px;font-size:11px}
+  .stats span{padding:7px 12px;border:1px solid #60ddff20;border-radius:8px;background:#ffffff06;letter-spacing:1px}
+  .stats b{font-size:14px}
+  #arena{flex:1;min-height:0;border-left:1px solid #50dcff12;border-right:1px solid #50dcff12;background:radial-gradient(ellipse at 50% 50%,#10264722,transparent 70%)}
+  #hud{inset:18px 22px auto;gap:12px;font-size:12px}
+  .pill{padding:9px 14px;border-radius:9px;background:#061328df;backdrop-filter:blur(10px)}
+  .hp-pill{min-width:190px}
+  .hp-top{font-size:10px}
+  .hp-top b{font-size:13px}
+  .hp-track{height:8px}
+  #bossbar{top:66px;left:25%;width:50%;height:9px}
+  #overlay{padding:34px;background:radial-gradient(ellipse at 50% 45%,#07142ac9,#020611e8);backdrop-filter:blur(12px)}
+  .panel{width:min(980px,100%);max-height:calc(100% - 24px);padding:30px;border-radius:20px;border-color:#5ceaff66;background:linear-gradient(145deg,#10213cf5,#080e20f7 70%,#100d25f7);box-shadow:0 28px 90px #0009,0 0 55px #00cfff16,inset 0 1px #ffffff18}
+  .panel h2{font-size:26px;letter-spacing:2px}
+  .panel p{font-size:14px;line-height:1.65}
+  .panel:not(#menu):not(#landingPanel){width:min(980px,100%)}
+  .actions{gap:12px;margin-top:20px}
+  .actions button,button{min-height:44px;font-size:12px}
+  button{padding:12px 16px;border-radius:9px}
+  button:hover{transform:translateY(-2px);filter:brightness(1.13)}
+  #landingPanel{width:min(1120px,100%);min-height:min(780px,82dvh);max-height:calc(100% - 20px);border-radius:26px;background:radial-gradient(ellipse at 50% 48%,#17436a 0%,#0b1732 48%,#050918 100%);box-shadow:0 0 100px #00cfff20,inset 0 0 100px #3b72a51c}
+  .landing-content{padding:55px 30px}
+  .landing-emblem{width:82px;height:82px;margin-bottom:32px}
+  .landing-kicker{font-size:11px;letter-spacing:4px;margin:15px 0 28px}
+  #landingPanel h1{font-size:clamp(78px,8vw,112px)}
+  #landingPanel p{font-size:13px;letter-spacing:4px;margin:34px 0 28px}
+  .landing-play{width:340px;min-height:68px!important;font-size:17px!important}
+  #landingPanel small{font-size:10px;letter-spacing:3px}
+  .landing-footer{bottom:22px;left:30px;right:30px;font-size:9px}
+  #menu{width:min(1240px,100%);max-height:calc(100% - 12px);padding:0;border-radius:22px}
+  .menu-layout{grid-template-columns:minmax(0,1.04fr) minmax(390px,.96fr);min-height:min(760px,calc(100dvh - 150px));max-height:calc(100dvh - 150px)}
+  .menu-copy{padding:clamp(32px,4vw,58px);overflow-y:auto;overscroll-behavior:contain}
+  #menu .kicker{font-size:11px;letter-spacing:3px;margin-bottom:22px}
+  #menu .brand-lockup{margin-bottom:24px}
+  #menu .brand-emblem{width:46px;height:46px;margin-bottom:16px}
+  #menu .brand-lockup h1{font-size:clamp(58px,5.2vw,82px)}
+  #menu .menu-lead{font-size:21px;margin-top:25px}
+  #menu .menu-desc{max-width:520px;font-size:14px;margin:10px 0 18px}
+  .menu-tags{gap:9px;margin:20px 0 23px}
+  .menu-tags span{font-size:10px;padding:8px 11px}
+  #pilotNameBox{padding:15px 16px;margin-bottom:18px}
+  #pilotNameBox label{font-size:10px}
+  #pilotName{min-height:46px;font-size:15px;padding:11px 13px}
+  #pilotNameHint{font-size:10px}
+  #menu .actions{gap:10px}
+  #menu .actions button{min-height:44px;padding:12px 14px;font-size:11px}
+  #menu .actions .primary{min-height:58px;font-size:15px;padding:0 20px}
+  #menu .menu-group-toggle{padding:14px 16px;font-size:12px}
+  #menu .menu-group-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
+  #menu .menu-group-items button{font-size:11px;min-height:42px}
+  .menu-art{min-height:100%;border-left:1px solid #5ceaff25}
+  .hero-ship{transform:scale(1.2) translateY(-10px)}
+  .art-orbit{width:330px;height:330px}
+  .orbit-two{width:430px;height:430px}
+  .art-caption{bottom:70px}
+  .art-caption b{font-size:24px}
+  .art-caption span,.art-caption small{font-size:10px}
+  .art-coordinates{bottom:22px;right:24px;font-size:9px}
+  #missionSelectPanel{width:min(1040px,100%)}
+  .mode-select{max-height:calc(100dvh - 120px);padding:34px}
+  .mode-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+  .mode-card{min-height:145px!important;padding:18px!important;gap:8px 13px}
+  .mode-card>span{font-size:34px}
+  .mode-card b{font-size:13px}
+  .mode-card small{font-size:11px}
+  .mode-difficulty{padding:17px}
+  .mode-difficulty .actions{margin:12px 0}
+  #controls{height:78px;flex:0 0 78px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) minmax(130px,.8fr);gap:10px;align-items:center;padding:12px 22px;background:linear-gradient(90deg,#071326,#0b1730 50%,#11102a);border-top:1px solid #50dcff44;box-shadow:0 -8px 30px #0005}
+  #controls button{width:100%;min-width:0;min-height:48px;padding:10px 9px;font-size:11px;letter-spacing:.3px;white-space:nowrap}
+  #controls #record{display:flex;justify-content:center;align-items:center;min-height:48px;padding:10px;font-size:11px;border-color:#ffd78255;color:#ffd782;white-space:nowrap}
+  #gameover{width:min(820px,100%)}
+  .result-summary{padding:20px}
+  .result-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .result-stat{padding:13px}
+  .result-stat b{font-size:18px}
+  .result-score strong{font-size:46px}
+  .shipcard{grid-template-columns:58px minmax(0,1fr) 130px;gap:16px;padding:16px}
+  .shipvisual{width:54px;height:54px;font-size:34px}
+  .shipcard p{font-size:12px}
+  .shoprow{padding:14px 4px}
+  .shoprow small{font-size:12px}
+  .grid2{gap:12px}
+  .statbox{padding:15px;font-size:12px}
+  .statbox b{font-size:23px}
+}
+@media (min-width: 900px) and (max-width: 1199px) and (hover: hover) and (pointer: fine) {
+  #menu{width:min(1080px,100%)}
+  .menu-layout{grid-template-columns:1.05fr .95fr}
+  .menu-copy{padding:30px}
+  #menu .brand-lockup h1{font-size:55px}
+  #controls{grid-template-columns:repeat(4,minmax(0,1fr));height:auto;min-height:116px;flex-basis:116px}
+  #controls #record{grid-column:4;grid-row:1 / span 2}
+  #controls button{min-height:40px}
+}
+@media (min-width: 900px) and (max-height: 760px) and (hover: hover) and (pointer: fine) {
+  #app{min-height:540px}
+  header{height:54px;flex-basis:54px}
+  #controls{height:66px;flex-basis:66px;padding:8px 16px}
+  #controls button{min-height:42px}
+  #overlay{padding:18px}
+  #menu .menu-layout{min-height:calc(100dvh - 112px);max-height:calc(100dvh - 112px)}
+  .menu-copy{padding:24px}
+  #menu .brand-lockup h1{font-size:clamp(48px,5vw,64px)}
+  #menu .menu-lead{margin-top:14px}
+  .menu-tags{margin:12px 0}
+  #pilotNameBox{padding:9px 12px;margin-bottom:10px}
+  #pilotName{min-height:38px}
+  #landingPanel{min-height:75dvh}
+  .landing-content{padding:30px}
+  .landing-emblem{width:62px;height:62px;margin-bottom:18px}
+  #landingPanel h1{font-size:76px}
+  #landingPanel p{margin:20px 0}
+}
 </style></head>
 <body class="landing-state"><div id="app">
 <header><div class="logo">NEON <span>OVERDRIVE</span></div><div class="stats"><span>◆ <b id="crystals">0</b></span><span>PTS <b id="score">0</b></span><span>VAGUE <b id="wave">1</b></span><span>LVL <b id="level">1</b></span></div></header>
