@@ -1,18 +1,21 @@
-# NATHVYRX — prototype v0.1
+# NATHVYRX — prototype v0.2
 
-Prototype d'interface web installable, séparé du jeu NEON OVERDRIVE par la branche `nathvyrx-prototype`.
+Prototype d'interface web installable, isolé dans la branche `nathvyrx-prototype`. La branche principale du jeu NEON OVERDRIVE n'est pas modifiée.
 
 ## Inclus
 - Interface responsive sombre / néon.
-- Zone de discussion.
-- Historique conservé dans le stockage local du navigateur.
-- Manifest PWA et service worker pour la mise en cache hors ligne après première visite.
+- Conversation avec historique conservé dans le stockage local du navigateur.
+- Intégration expérimentale de WebLLM pour exécuter un modèle dans le navigateur avec WebGPU.
+- Modèle par défaut : `Qwen2.5-0.5B-Instruct-q4f32_1-MLC`.
+- Génération progressive des réponses.
 
-## Limite importante
-Le moteur IA local n'est **pas encore intégré**. Les réponses affichées après l'envoi sont des messages de statut, pas des réponses générées par un modèle. Aucun appel à une API externe n'est effectué.
-
-## Suite
-Tester l'interface sur le Samsung Galaxy S22 Ultra, puis choisir et intégrer un moteur et un modèle quantifié compatibles avec Android / navigateur mobile. La compatibilité WebGPU et la mémoire disponible devront être mesurées sur l'appareil réel.
+## Limites importantes
+- Le modèle n'est pas hébergé par NATHVYRX : WebLLM télécharge le moteur et les fichiers du modèle depuis des services externes lors du premier chargement. Prévoir environ 1 Go de téléchargement pour cette variante.
+- Une fois le modèle chargé et mis en cache, l'inférence et le traitement des messages se font localement dans le navigateur; aucun service d'API de conversation n'est appelé par l'application.
+- WebGPU doit être disponible et correctement pris en charge par le navigateur et le GPU. La présence de `navigator.gpu` ne garantit pas que le modèle démarrera.
+- Compatibilité, vitesse, mémoire et chauffe ne sont pas encore vérifiées sur un Samsung Galaxy S22 Ultra Exynos 2200. Un échec sur ce téléphone reste possible.
+- Le stockage local du navigateur peut être effacé par le système ou par l'utilisateur. Ce prototype n'est pas une sauvegarde permanente.
+- Pour une utilisation PWA, servir le dossier depuis HTTPS ou localhost.
 
 ## Lancer
-Servir ce dossier depuis une origine HTTPS ou localhost. Ouvrir `index.html` directement ne permet pas d'activer toutes les fonctions PWA.
+Publier ce dossier sur un hébergement HTTPS, puis ouvrir `nathvyrx/`. Appuyer sur « Charger le cerveau IA » et attendre la fin du téléchargement initial. Laisser la page ouverte pendant le chargement.
