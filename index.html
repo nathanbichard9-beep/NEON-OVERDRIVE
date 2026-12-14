@@ -738,6 +738,30 @@ input:focus,select:focus,textarea:focus{border-color:#8cf5ff!important;box-shado
  .panel,.hero-ship,.art-orbit,.menu-art:before,.menu-art:after{animation:none!important}
 }
 
+
+/* ART DIRECTION PASS — insignia, cinematic depth and softer motion */
+#menu .brand-emblem{width:48px;height:48px;margin:0 0 13px 5px;border-radius:13px;border:1px solid #8cf5ffb8;background:linear-gradient(145deg,#102b46,#21143b 72%,#321b43);box-shadow:0 0 0 4px #5beaff0b,0 0 26px #45dfff55,inset 0 0 18px #76eaff20;transform:rotate(45deg)}
+#menu .brand-emblem:before,#menu .brand-emblem:after{content:"";position:absolute;inset:5px;border:1px solid #a9f8ff66;border-radius:8px}
+#menu .brand-emblem:after{inset:-7px;border:1px solid #bd8cff55;border-radius:16px}
+#menu .brand-emblem span{font-size:25px;font-weight:1000;font-style:italic;letter-spacing:-3px;color:#efffff;text-shadow:0 0 8px #61efff,0 0 20px #61efff;transform:rotate(-45deg) skew(-7deg)}
+#menu .brand-emblem i{width:6px;height:6px;right:-5px;top:-5px;background:#ff9bdc;box-shadow:0 0 14px #ff80dc}
+#menu .brand-emblem b{position:absolute;width:3px;height:16px;left:-9px;bottom:-6px;background:linear-gradient(transparent,#70efff);box-shadow:0 0 8px #70efff;transform:rotate(-45deg)}
+#menu .brand-lockup h1{filter:drop-shadow(0 8px 18px #0008)}
+#menu .brand-neon{letter-spacing:-3px;text-shadow:0 0 8px #8bf7ff99,0 0 24px #35dfff77,2px 3px 0 #152c4b}
+#menu .brand-overdrive{-webkit-text-stroke:1.2px #b6a2ff;filter:drop-shadow(0 0 12px #9d69ff77)}
+#menu .brand-underline{letter-spacing:4px;margin-top:17px}
+.story-scene3d{background:radial-gradient(ellipse at 50% 53%,#153b59aa,transparent 58%)}
+.scene-starfield{opacity:.62;background-size:190px 160px,260px 220px;animation:sceneStarDrift 38s linear infinite}
+.scene-planet{width:clamp(195px,39vw,320px);background:radial-gradient(circle at 29% 24%,#b5f7f2 0,#5b9eae 8%,#244c79 34%,#111d45 67%,#070b20 78%);box-shadow:inset -38px -18px 54px #020611,0 0 70px #49dfff42,0 0 130px #836cff18}
+.scene-ring{border-width:1px;box-shadow:0 0 26px #42dfff30,inset 0 0 22px #8e7aff20;animation:ringTurn 34s linear infinite}
+.scene-ship{filter:drop-shadow(0 0 14px #56eaff88) drop-shadow(0 18px 25px #0009);animation:shipFloat 7s ease-in-out infinite}
+.scene-light{opacity:.55;filter:blur(24px)}
+.story-content{background:linear-gradient(180deg,#071326bd,#080e22eF);border:1px solid #8befff36;border-radius:18px;box-shadow:0 18px 55px #0008,0 0 35px #42dfff18,inset 0 1px #ffffff18;backdrop-filter:blur(9px)}
+.story-mark{filter:drop-shadow(0 0 14px #70efff);text-shadow:0 0 28px #60eaff88}
+.story-title{letter-spacing:2px;text-shadow:0 0 22px #54dfff55}
+.story-footer{border-top:1px solid #7aeaff2a}
+@media(max-width:650px){#menu .brand-emblem{width:38px;height:38px}#menu .brand-emblem span{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.scene-starfield,.scene-planet,.scene-ring,.scene-ship{animation:none!important}}
 </style></head>
 <body class="landing-state"><div id="app">
 <header><div class="logo">NEON <span>OVERDRIVE</span></div><div class="stats"><span>◆ <b id="crystals">0</b></span><span>PTS <b id="score">0</b></span><span>VAGUE <b id="wave">1</b></span><span>LVL <b id="level">1</b></span></div></header>
@@ -758,7 +782,7 @@ input:focus,select:focus,textarea:focus{border-color:#8cf5ff!important;box-shado
 <div class="menu-layout">
 <div class="menu-copy">
 <div class="kicker"><span class="live-dot"></span> SYSTEM ONLINE • SECTEUR 01</div>
-<div class="brand-lockup"><div class="brand-emblem"><span>✦</span><i></i></div><h1><span class="brand-neon">NEON</span><span class="brand-overdrive">OVERDRIVE</span></h1><div class="brand-underline"><i></i><span>Ｎ • O</span><i></i></div></div>
+<div class="brand-lockup"><div class="brand-emblem" aria-label="Emblème Neon Overdrive"><span>N</span><i></i><b></b></div><h1><span class="brand-neon">NEON</span><span class="brand-overdrive">OVERDRIVE</span></h1><div class="brand-underline"><i></i><span>Ｎ • O</span><i></i></div></div>
 <p class="menu-lead">La galaxie est tombée. Reprends le contrôle.</p>
 <p class="menu-desc">Pilote ton intercepteur, traverse les vagues ennemies et bâtis ton arsenal. Chaque secteur te rapproche d'un boss plus dangereux.</p>
 <div class="menu-tags"><span>✦ SHOOT 'EM UP</span><span>⚡ VAGUES INFINIES</span><span>☠ BOSS</span></div>
@@ -1273,58 +1297,43 @@ function buildSoundtrack(){
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Audio indisponible');
  if(audio)return;
  audio=new AC();
- const sr=22050,bpm=132,beatLen=60/bpm,barLen=beatLen*4,stepLen=beatLen/2,bars=16,duration=barLen*bars,length=Math.floor(sr*duration);
+ // Ambient synthwave doux : tempo lent, harmonies aériennes, sans batterie agressive.
+ const sr=22050,bpm=84,beatLen=60/bpm,barLen=beatLen*4,bars=16,duration=barLen*bars,length=Math.floor(sr*duration);
  const buffer=audio.createBuffer(2,length,sr),left=buffer.getChannelData(0),right=buffer.getChannelData(1),tau=Math.PI*2;
- const roots=[55,65.41,49,73.42],chords=[[0,3,7,12],[0,3,7,10],[0,3,7,12],[0,5,7,12]],scale=[0,3,5,7,10,12,10,7];
- let seed=38171;const noise=()=>{seed=(seed*16807)%2147483647;return seed/1073741823-1};
+ const roots=[55,65.41,49,73.42],chords=[[0,3,7,10,14],[0,3,7,12,15],[0,5,7,10,14],[0,3,7,12,16]],scale=[0,3,5,7,10,12,10,7];
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
  for(let i=0;i<length;i++){
-  const t=i/sr,beat=t%beatLen,bar=Math.floor(t/barLen),step=Math.floor((t%barLen)/stepLen),stepPhase=t%stepLen,root=roots[bar%4],ch=chords[bar%4],beatIndex=Math.floor(t/beatLen)%4;
-  const section=Math.floor(bar/4),variation=section===1?1:section===3?1.12:.9;
-  const pump=1-.28*Math.exp(-beat*12),padEnv=.82+.18*Math.sin(Math.PI*(t%barLen)/barLen);
+  const t=i/sr,bar=Math.floor(t/barLen),within=t%barLen,root=roots[bar%4],ch=chords[bar%4],section=Math.floor(bar/4);
+  const swell=.78+.22*Math.sin(Math.PI*within/barLen),fade=Math.min(1,t/1.8,(duration-t)/2.2);
   let l=0,r=0;
-  // Warm, wide harmonic pad.
+  // Large, slow-moving pad with gentle detuning and soft harmonics.
   for(let n=0;n<ch.length;n++){
-   const f=root*2*Math.pow(2,ch[n]/12),p=t*f*tau;
-   const amp=n===0?.018:.012;
-   l+=(Math.sin(p)+.22*Math.sin(p*1.003+.3))*amp*padEnv;
-   r+=(Math.sin(p+.13)+.22*Math.sin(p*.997-.2))*amp*padEnv;
+   const f=root*2*Math.pow(2,ch[n]/12),phase=tau*f*t,amp=n===0?.025:.014;
+   const slow=.88+.12*Math.sin(tau*(.035+n*.009)*t+n);
+   l+=(Math.sin(phase)+.12*Math.sin(phase*2+.2))*amp*slow;
+   r+=(Math.sin(phase+.12)+.1*Math.sin(phase*2-.25))*amp*slow;
   }
-  // Moving sub-bass, with a short envelope on every beat.
-  const bassF=root*(beatIndex===2?1.5:1),bassPhase=tau*bassF*t;
-  const bass=(Math.sin(bassPhase)+.2*Math.sin(bassPhase*2))*Math.exp(-beat*2.8);
-  l+=bass*.17*pump;r+=bass*.17*pump;
-  // Bright eighth-note arpeggio; changes by section to keep the loop alive.
-  const shift=section===2?2:section===3?4:0,arpNote=root*4*Math.pow(2,scale[(step+shift+(bar%2?2:0))%8]/12),arpPhase=tau*arpNote*t;
-  const arpEnv=Math.exp(-stepPhase*15);
-  const pluck=(Math.sin(arpPhase)+.34*Math.sin(arpPhase*2)+.12*Math.sin(arpPhase*3))*arpEnv;
-  const arpVol=section===1||section===3?.07:.052;
-  l+=pluck*arpVol;r+=pluck*(arpVol+.009);
-  // A short melodic answer on selected eighth notes.
-  if((step===2||step===6||step===10||step===14)&&(bar%2===0||section===3)){
-   const leadF=root*7*Math.pow(2,scale[(step+bar+shift)%8]/12),leadEnv=Math.exp(-stepPhase*8);
-   const lead=(Math.sin(tau*leadF*t)+.18*Math.sin(tau*leadF*2*t))*leadEnv;
-   l+=lead*.035;r+=lead*.045;
+  // Rounded bass, held rather than punched on every beat.
+  const bassF=root*(bar%2?1:1.5),bass=Math.sin(tau*bassF*t)+.12*Math.sin(tau*bassF*2*t);
+  l+=bass*.052;r+=bass*.052;
+  // Sparse bell-like notes, with long release and plenty of silence.
+  const phraseStep=Math.floor(within/(beatLen*2)),noteIndex=(phraseStep+bar*2+(section===2?2:0))%scale.length;
+  const noteF=root*4*Math.pow(2,scale[noteIndex]/12),notePhase=within%(beatLen*2);
+  const hit=[0,3,6].includes(phraseStep%8);
+  if(hit){
+   const env=Math.exp(-notePhase*1.35),bell=Math.sin(tau*noteF*t)+.22*Math.sin(tau*noteF*2.01*t);
+   const vol=(section===1||section===3?.021:.016)*env;
+   l+=bell*vol;r+=Math.sin(tau*noteF*t+.08)*vol;
   }
-  // Punchy electronic kick.
-  const kickFreq=43+105*Math.exp(-beat*24),kick=Math.sin(tau*(kickFreq*beat-3.1*Math.exp(-beat*18)))*Math.exp(-beat*12);
-  l+=kick*.24;r+=kick*.24;
-  // Snare/clap on beats two and four.
-  if(beatIndex===1||beatIndex===3){
-   const snareEnv=Math.exp(-beat*21),n=noise(),snap=(n*.72+Math.sin(tau*185*beat)*.28)*snareEnv;
-   l+=snap*.085;r+=snap*.095;
-  }
-  // Tight hi-hats and occasional open hat.
-  const hatEnv=Math.exp(-stepPhase*(step%2?52:78)),hat=noise()*hatEnv;
-  const open=(step===7||step===15)?1.65:1;
-  l+=hat*(step%4===3?.035:.018)*open;r+=hat*(step%4===3?.041:.02)*open;
-  // Section transitions: restrained rising shimmer.
-  if(section===3&&bar%4===3){const rise=(barLen-(t%barLen))/barLen,shimmer=Math.sin(tau*(arpNote*2)*t)*rise*.012;l+=shimmer;r-=shimmer}
-  const fade=Math.min(1,t/.22,(duration-t)/.28),master=.82*fade*variation;
-  left[i]=Math.max(-.94,Math.min(.94,l*master));right[i]=Math.max(-.94,Math.min(.94,r*master));
+  // Soft airy shimmer, slowly breathing in the upper register.
+  const air=(Math.sin(tau*root*12*t)+Math.sin(tau*root*15*t+.7))*.0032*(.5+.5*Math.sin(tau*.045*t));
+  l+=air;r-=air*.7;
+  const master=.72*swell*fade;
+  left[i]=Math.max(-.8,Math.min(.8,l*master));right[i]=Math.max(-.8,Math.min(.8,r*master));
  }
  musicSource=audio.createBufferSource();musicSource.buffer=buffer;musicSource.loop=true;
  musicGain=audio.createGain();musicGain.gain.value=0;
- const limiter=audio.createDynamicsCompressor();limiter.threshold.value=-16;limiter.knee.value=18;limiter.ratio.value=5;limiter.attack.value=.004;limiter.release.value=.16;
+ const limiter=audio.createDynamicsCompressor();limiter.threshold.value=-20;limiter.knee.value=24;limiter.ratio.value=3;limiter.attack.value=.018;limiter.release.value=.38;
  musicSource.connect(musicGain);musicGain.connect(limiter);limiter.connect(audio.destination);musicSource.start();
 }
 function ensureSfxAudio(){
