@@ -629,6 +629,115 @@ input:focus,select:focus,textarea:focus{border-color:#7af3ff;box-shadow:0 0 0 3p
   }
   body.profile-mobile #controls button { min-height:38px; padding:6px 3px; }
 }
+
+/* === NEON OVERDRIVE / VISUAL PASS 2026 === */
+:root{
+ --cyan:#72f3ff;--violet:#b78aff;--pink:#ff78cf;--gold:#ffd58a;
+ --ink:#050a18;--panel:#0b1530;--line:rgba(114,243,255,.22);
+ --muted:#91a9c8;--surface:rgba(12,25,49,.88);
+}
+html{scroll-behavior:smooth;scrollbar-color:#315c83 #070d1d}
+body{background:
+ radial-gradient(ellipse at 12% 8%,rgba(29,102,150,.16),transparent 34%),
+ radial-gradient(ellipse at 88% 18%,rgba(126,65,171,.13),transparent 32%),
+ linear-gradient(160deg,#050b19 0%,#080d20 52%,#030611 100%)}
+::selection{background:#57dff455;color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#070d1d}
+::-webkit-scrollbar-thumb{background:linear-gradient(#327c9d,#55417e);border:2px solid #070d1d;border-radius:20px}
+header{position:relative;isolation:isolate;background:linear-gradient(100deg,#071326f5,#0b1027ed);border-bottom:1px solid #63eaff35;box-shadow:0 8px 26px #0005}
+header:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#64efff88,#bd78ff66,transparent)}
+.stats span{padding:5px 8px;border:1px solid #6beaff1c;border-radius:7px;background:#ffffff06}
+#arena{background:radial-gradient(ellipse at 50% 100%,#10244533,transparent 58%)}
+#hud{align-items:flex-start}
+#hud .pill{border-color:#69eaff44;background:linear-gradient(135deg,#07172de8,#11152de8);box-shadow:0 5px 18px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(8px)}
+#bossbar{height:9px;border:1px solid #ff8bdc88;background:#170e25;box-shadow:0 0 18px #ff5ecb33}
+#bossfill{background:linear-gradient(90deg,#ff4fbd,#ff9b83,#ffe18b);box-shadow:0 0 14px #ff70cb}
+#overlay{background:radial-gradient(ellipse at 50% 28%,#12264c99,#020611e8 72%);backdrop-filter:blur(11px) saturate(125%);padding:clamp(10px,2.4vw,24px)}
+.panel{position:relative;border:1px solid #70eaff55;border-radius:20px;background:
+ linear-gradient(145deg,rgba(18,37,69,.97),rgba(7,13,31,.98) 62%,rgba(20,13,43,.97));
+ box-shadow:0 24px 70px #0009,0 0 35px #00cfff18,inset 0 1px #ffffff1b;
+ scrollbar-width:thin;scrollbar-color:#3c668a transparent}
+.panel:before{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,#7cefff66,transparent 32%,#b78aff28 72%,#ff78cf44);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.panel h1,.panel h2{letter-spacing:1.2px;text-shadow:0 0 20px #26dfff44}
+.panel h2{font-size:clamp(20px,4vw,28px)}
+.panel p{color:#b4c8e2}
+.kicker{letter-spacing:2.5px;text-transform:uppercase}
+button{border:1px solid #65eaff66;border-radius:11px;background:linear-gradient(145deg,#123354,#1c1940 80%);box-shadow:0 5px 16px #0004,inset 0 1px #ffffff16;letter-spacing:.35px}
+button.primary{background:linear-gradient(110deg,#087fa9,#5144a7 70%,#793d91);border-color:#a2f6ff;box-shadow:0 7px 22px #247be044,inset 0 1px #ffffff55}
+button:focus-visible{outline:2px solid #c7fbff;outline-offset:3px}
+button:disabled{filter:saturate(.55)}
+input,select,textarea{max-width:100%;border:1px solid #5edff055!important;border-radius:9px!important;background:#071326!important;color:#eafaff!important;padding:10px 12px!important;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#8cf5ff!important;box-shadow:0 0 0 3px #58ddff20,0 0 15px #58ddff18}
+.actions{gap:9px}
+.feature{border-color:#62eaff38;background:linear-gradient(145deg,#ffffff0c,#ffffff03);box-shadow:inset 0 1px #ffffff0c}
+.feature b{font-size:13px;text-shadow:0 0 12px #62eaff33}
+.feature small{display:block;margin-top:3px;line-height:1.35}
+.balance{border-color:#63eaff77;background:linear-gradient(110deg,#0d2947,#171b3d);box-shadow:inset 0 1px #ffffff16,0 5px 18px #0003}
+.shoprow{gap:12px;padding:12px 3px;border-top:1px solid #76eaff1b}
+.shoprow>div{min-width:0}
+.shoprow b{color:#e8faff}
+.shoprow small{line-height:1.45}
+.grid2{gap:10px}
+.statbox{border-color:#5ceaff35;background:linear-gradient(145deg,#ffffff0c,#ffffff03);box-shadow:inset 0 1px #ffffff0a}
+.statbox b{margin-top:5px;text-shadow:0 0 15px #5ceaff33}
+.shipcard{border-color:#5de7ff3d;background:linear-gradient(110deg,#ffffff0b,#ffffff03);box-shadow:0 7px 20px #0002,inset 0 1px #ffffff0c}
+.shipvisual{border:1px solid #63eaff40;box-shadow:inset 0 0 18px #61eaff18,0 0 16px #61eaff12}
+.mission-card{border:1px solid #5de7ff38;background:linear-gradient(115deg,#102440c9,#17112bc9);box-shadow:inset 0 1px #ffffff0c}
+.mission-track{height:7px;background:#050a18;border-color:#70eaff35}
+.mission-fill{border-radius:8px;background:linear-gradient(90deg,#45eaff,#9d83ff,#ff83d5);box-shadow:0 0 12px #56eaff66}
+.guideitem{border-left:2px solid #6ceeff;background:linear-gradient(90deg,#55eaff0d,#ffffff04);padding:11px 13px}
+.note{line-height:1.5}
+#controls{position:relative;z-index:6;gap:8px;padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(180deg,#09152bea,#050b18);border-top:1px solid #61eaff33;box-shadow:0 -8px 24px #0004}
+#controls button{min-height:36px}
+#gameover{border-color:#ff8ad866}
+.result-summary{background:linear-gradient(145deg,#10294add,#17102ddd);border-color:#67eaff66}
+.result-score{background:linear-gradient(105deg,#103b56,#30204e);border-color:#73eaff55}
+.result-stat{background:#ffffff09;border-color:#70eaff2a}
+#menu{border-color:#65eaff88;box-shadow:0 28px 80px #000b,0 0 50px #00cfff20,inset 0 1px #ffffff24}
+.menu-layout{position:relative}
+.menu-copy{display:flex;flex-direction:column;justify-content:center}
+.menu-art{background:radial-gradient(ellipse at 52% 43%,#1a668077 0,#17244d55 32%,transparent 68%),linear-gradient(145deg,#111b38,#090d20 75%)}
+.art-orbit{box-shadow:0 0 22px #62eaff0c,inset 0 0 22px #bd78ff0a}
+.hero-ship{filter:drop-shadow(0 0 12px #49eaff99) drop-shadow(0 0 28px #8b70ff55)}
+#menu .actions .primary{position:relative;overflow:hidden}
+#menu .actions .primary span{filter:drop-shadow(0 0 8px #fff8)}
+.menu-tags span{background:linear-gradient(120deg,#52dfff12,#bd78ff0b);border-color:#60eaff45}
+#storyPanel{border-color:#68eaff77;box-shadow:0 20px 65px #000a,0 0 40px #34cfff20}
+#storyPanel .panel{background:linear-gradient(145deg,#10284aeF,#070d20f5)}
+#deviceSelect .panel{border-color:#70eaff88}
+#roomLobby>div{background:linear-gradient(145deg,#122847,#090f23)!important;border-color:#65eaff77!important;box-shadow:0 25px 75px #000b,0 0 40px #20cfff20!important}
+#roomLobby button{font-family:inherit}
+#roomPlayerList>div{border-color:#4bcde94d!important;background:linear-gradient(100deg,#102541,#11162d)!important;box-shadow:inset 0 1px #ffffff0c}
+#roomCodeLabel{padding:9px 11px;border:1px dashed #66eaff66;border-radius:9px;background:#56ddff0a;letter-spacing:1.2px}
+@media(min-width:900px){
+ #app{max-width:1240px}
+ #controls{border-left:1px solid #ffffff08;border-right:1px solid #ffffff08}
+}
+@media(max-width:650px){
+ #overlay{padding:9px}
+ .panel{border-radius:16px;max-height:96%;padding:17px}
+ #menu{border-radius:17px}
+ #menu .menu-copy{padding:20px 18px}
+ #menu .menu-art{min-height:172px}
+ #hud{inset:7px 7px auto;gap:5px}
+ #hud .pill{padding:5px 7px;font-size:10px}
+ #controls{gap:6px;padding-top:8px}
+ #controls button{padding:8px 9px;font-size:10px}
+ .featuregrid{gap:6px}
+ .feature{padding:8px 4px}
+}
+@media(max-width:380px){
+ .panel{padding:14px}
+ .stats span{padding:4px 5px}
+ #hud .pill{font-size:9px}
+ #controls button{padding:7px 8px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .panel,.hero-ship,.art-orbit,.menu-art:before,.menu-art:after{animation:none!important}
+}
+
 </style></head>
 <body class="landing-state"><div id="app">
 <header><div class="logo">NEON <span>OVERDRIVE</span></div><div class="stats"><span>◆ <b id="crystals">0</b></span><span>PTS <b id="score">0</b></span><span>VAGUE <b id="wave">1</b></span><span>LVL <b id="level">1</b></span></div></header>
