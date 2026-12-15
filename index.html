@@ -770,17 +770,99 @@ input:focus,select:focus,textarea:focus{border-color:#8cf5ff!important;box-shado
 #menu .actions button:not(.primary){background:linear-gradient(135deg,#10223c,#17142d);border-color:#688dbb66;box-shadow:inset 0 1px #ffffff0d}
 #menu .actions button:not(.primary):hover{border-color:#78eaff;box-shadow:0 0 16px #52dfff25,inset 0 1px #ffffff18}
 .landing-emblem{border:1px solid #78eaff88!important;background:linear-gradient(145deg,#102b47,#211638)!important;box-shadow:0 0 24px #56eaff33,inset 0 0 15px #8ceeff18!important;color:#c5faff!important;text-shadow:0 0 14px #5feaff!important}
+
+/* N.O — CINEMATIC IDENTITY / RESPONSIVE TITLE EXPERIENCE */
+#overlay{isolation:isolate}
+body.landing-state #overlay{padding:clamp(10px,3vw,34px);background:radial-gradient(ellipse at 50% 44%,#12365deF 0%,#09152df7 43%,#02050e 100%)}
+#deviceSelect.device-select{position:relative;width:min(860px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(24px,5vw,58px);border:1px solid #65eaff77;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#1b4770 0%,#101d3c 42%,#070d20 100%);box-shadow:0 35px 100px #000c,0 0 80px #24cfff25,inset 0 1px #ffffff30}
+#deviceSelect:before,#landingPanel:before{content:"";position:absolute;inset:12px;border:1px solid #75eaff20;border-radius:18px;pointer-events:none}
+#deviceSelect:after,#landingPanel:after{content:"N.O  /  DEEP SPACE DIVISION";position:absolute;top:24px;right:30px;color:#75dffb66;font:800 8px ui-monospace,monospace;letter-spacing:2px}
+.no-insignia{position:relative;isolation:isolate;transform:none!important;display:grid;place-items:center;margin:0 auto 25px!important;width:88px!important;height:88px!important;border:1px solid #8df8ff!important;border-radius:24px!important;background:linear-gradient(145deg,#173e5d,#171536 70%,#321b48)!important;box-shadow:0 0 0 7px #65eaff0b,0 0 34px #39dcff77,0 0 85px #9d68ff33,inset 0 0 28px #78f3ff26!important;color:#fff!important}
+.no-insignia:before{content:"";position:absolute;inset:7px;border:1px solid #b5faff66;border-radius:17px;transform:rotate(45deg)}
+.no-insignia:after{content:"";position:absolute;inset:-10px;border:1px solid #b78cff55;border-radius:29px;transform:rotate(45deg)}
+.insignia-core{position:relative;z-index:2;font:italic 1000 55px/1 system-ui;color:#efffff;letter-spacing:-7px;text-shadow:0 0 9px #8dfaff,0 0 28px #41dfff,3px 4px 0 #344b7d;transform:skew(-10deg) translateX(-2px)}
+.no-insignia i{position:absolute;z-index:3;right:9px;top:8px;width:7px;height:7px;border-radius:50%;background:#ff8cdb;box-shadow:0 0 14px #ff8cdb}
+#deviceSelect .device-kicker{margin-top:7px;color:#92eaff;font:900 10px ui-monospace,monospace;letter-spacing:4px}
+#deviceSelect h1{margin:13px 0 8px;font-size:clamp(32px,6.2vw,58px);font-weight:1000;letter-spacing:-2px;color:#f5fdff;text-shadow:0 0 28px #55dcff55}
+#deviceSelect h1 span{display:block;color:transparent;-webkit-text-stroke:1px #b6a1ff;background:linear-gradient(90deg,#7cefff,#b7a0ff 55%,#ff91d9);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 14px #9b75ff55)}
+#deviceSelect .device-prompt{margin:20px 0 8px;color:#c2d8ef;font-size:11px;font-weight:900;letter-spacing:3px}
+#deviceSelect .device-options{gap:16px;margin:25px auto 16px;max-width:680px}
+#deviceSelect .device-choice{position:relative;min-height:174px;padding:22px 18px;border:1px solid #65dff477;border-radius:18px;background:linear-gradient(145deg,#142c4bdf,#0a1429f5);box-shadow:inset 0 1px #ffffff18;transition:transform .22s,border-color .22s,box-shadow .22s}
+#deviceSelect .device-choice:before{content:"";position:absolute;inset:6px;border:1px solid #7beaff18;border-radius:12px;pointer-events:none}
+#deviceSelect .device-choice:hover{transform:translateY(-5px);border-color:#a2f8ff;box-shadow:0 14px 35px #00cfff22,0 0 28px #39dfff2b,inset 0 1px #ffffff2b}
+#deviceSelect .device-icon{display:grid;place-items:center;width:54px;height:54px;border:1px solid #71eaff77;border-radius:15px;background:linear-gradient(145deg,#123b58,#261c4c);font-size:27px;color:#a8f7ff;text-shadow:0 0 15px #56eaff;box-shadow:0 0 22px #36dfff20}
+#deviceSelect .device-choice b{font-size:17px;letter-spacing:3px}
+#deviceSelect .device-choice small{font-size:10px;letter-spacing:.5px}
+#deviceSelect .device-foot{display:block;margin-top:18px;color:#7396b7;font:700 9px ui-monospace,monospace;letter-spacing:1.2px}
+#landingPanel{width:min(1040px,100%);min-height:min(760px,90dvh);max-height:calc(100dvh - 24px);border:1px solid #71eaff66;border-radius:26px;background:radial-gradient(ellipse at 50% 37%,#1b4b70 0%,#102342 36%,#070e21 72%,#040812 100%);box-shadow:0 35px 100px #000d,0 0 100px #13bfff22,inset 0 0 100px #72dfff0c}
+#landingPanel .landing-stars{opacity:.9;background-image:radial-gradient(1px 1px at 10% 22%,#fff 99%,transparent),radial-gradient(2px 2px at 78% 18%,#8cefff 99%,transparent),radial-gradient(1px 1px at 29% 78%,#c9a5ff 99%,transparent),radial-gradient(2px 2px at 91% 72%,#fff 99%,transparent),radial-gradient(1px 1px at 52% 12%,#fff 99%,transparent),radial-gradient(1px 1px at 66% 61%,#8cefff 99%,transparent);background-size:230px 190px,310px 260px}
+#landingPanel .landing-content{padding:clamp(24px,5vh,58px) 18px}
+#landingPanel .no-insignia{width:102px!important;height:102px!important;margin-bottom:30px!important}
+#landingPanel .insignia-core{font-size:64px}
+#landingPanel .landing-kicker{margin:15px 0 26px;color:#a3ecff;font:900 10px ui-monospace,monospace;letter-spacing:clamp(1.5px,.5vw,4px)}
+#landingPanel h1{font-size:clamp(64px,12vw,124px);letter-spacing:-.075em;line-height:.79;text-shadow:0 0 34px #55dfff66,0 10px 40px #0008}
+#landingPanel h1 span{background:linear-gradient(180deg,#fff 5%,#a7f6ff 56%,#68cfff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px #48dfff55)}
+#landingPanel h1 strong{margin-top:17px;font-size:.48em;letter-spacing:clamp(4px,1.3vw,13px);-webkit-text-stroke:1.4px #c5a6ff;background:linear-gradient(90deg,#75edff,#b69aff 52%,#ff9bdf);background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 0 18px #9c78ff66)}
+#landingPanel p{margin:32px 0 27px;color:#c4d9f0;font-size:clamp(10px,1.5vw,13px);letter-spacing:clamp(2px,.55vw,5px);text-shadow:0 0 18px #6ddfff33}
+#landingPanel .landing-play{position:relative;width:min(360px,90%);min-height:68px!important;padding:0 30px!important;border:1px solid #a2f8ff99!important;border-radius:14px!important;background:linear-gradient(105deg,#087fa9,#4243a8 58%,#8a3d9c)!important;box-shadow:0 12px 42px #346fff66,0 0 32px #42dfff2b,inset 0 1px #ffffff88!important;font-size:17px!important;letter-spacing:4px!important}
+#landingPanel .landing-play:after{content:"";position:absolute;inset:4px;border:1px solid #ffffff25;border-radius:10px;pointer-events:none}
+#landingPanel small{margin-top:25px;color:#8fb1d1;font:800 9px ui-monospace,monospace;letter-spacing:2.5px}
+#landingPanel .landing-footer{bottom:23px;color:#7199bd;font:800 8px ui-monospace,monospace;letter-spacing:2px}
+#menu .brand-emblem{border-radius:15px;box-shadow:0 0 0 5px #5beaff0b,0 0 32px #45dfff66,0 0 60px #9d68ff24,inset 0 0 22px #76eaff28}
+#menu .brand-neon{background:linear-gradient(180deg,#fff,#a5f6ff 70%,#66dfff);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#menu .brand-overdrive{-webkit-text-stroke:1.3px #c6a9ff;filter:drop-shadow(0 0 16px #9d69ff88)}
+@media(max-width:650px){
+ body.landing-state #overlay{padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+ #deviceSelect.device-select{width:100%;max-height:calc(100dvh - 16px);padding:24px 16px 20px;border-radius:21px}
+ #deviceSelect:before,#landingPanel:before{inset:7px;border-radius:14px}
+ #deviceSelect:after,#landingPanel:after{top:17px;right:17px;font-size:6px;letter-spacing:1px}
+ #deviceSelect .no-insignia{width:62px!important;height:62px!important;margin-bottom:16px!important;border-radius:17px!important}
+ #deviceSelect .insignia-core{font-size:40px}
+ #deviceSelect .device-kicker{font-size:8px;letter-spacing:2.5px}
+ #deviceSelect h1{font-size:clamp(30px,9vw,42px);margin:10px 0}
+ #deviceSelect .device-prompt{margin:15px 0 4px;font-size:9px;letter-spacing:2px}
+ #deviceSelect .device-options{grid-template-columns:1fr;gap:10px;margin:17px auto 10px}
+ #deviceSelect .device-choice{min-height:92px;display:grid;grid-template-columns:48px 1fr;grid-template-rows:auto auto;justify-content:start;justify-items:start;text-align:left;gap:3px 13px;padding:12px 15px}
+ #deviceSelect .device-icon{grid-row:1/3;width:43px;height:43px;font-size:22px;border-radius:12px}
+ #deviceSelect .device-choice b{font-size:14px;letter-spacing:2px}
+ #deviceSelect .device-choice small{font-size:9px}
+ #deviceSelect .device-foot{margin-top:10px;font-size:8px}
+ #landingPanel{width:100%;min-height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:20px}
+ #landingPanel .landing-content{padding:25px 10px 48px}
+ #landingPanel .no-insignia{width:70px!important;height:70px!important;margin-bottom:20px!important;border-radius:19px!important}
+ #landingPanel .insignia-core{font-size:46px}
+ #landingPanel .landing-kicker{margin:12px 0 24px;font-size:8px;letter-spacing:1.5px}
+ #landingPanel h1{font-size:clamp(55px,15vw,82px);letter-spacing:-.07em}
+ #landingPanel h1 strong{margin-top:13px;font-size:.48em;letter-spacing:clamp(3px,1vw,6px);-webkit-text-stroke:1px #c5a6ff}
+ #landingPanel p{margin:25px 0 22px;font-size:9px;letter-spacing:2px}
+ #landingPanel .landing-play{min-height:58px!important;width:min(310px,92%);font-size:14px!important}
+ #landingPanel small{margin-top:19px;font-size:8px;letter-spacing:1.5px}
+ #landingPanel .landing-footer{bottom:15px;left:15px;right:15px;font-size:6px;letter-spacing:1px}
+}
+@media(max-height:700px) and (max-width:650px){
+ #landingPanel .landing-content{padding-top:12px;padding-bottom:38px}
+ #landingPanel .no-insignia{width:54px!important;height:54px!important;margin-bottom:12px!important}
+ #landingPanel .insignia-core{font-size:36px}
+ #landingPanel .landing-kicker{margin:8px 0 16px}
+ #landingPanel p{margin:18px 0 16px}
+ #landingPanel .landing-play{min-height:50px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #landingPanel .landing-stars{animation:none}
+ #deviceSelect .device-choice{transition:none}
+}
+
 </style></head>
 <body class="landing-state"><div id="app">
 <header><div class="logo">NEON <span>OVERDRIVE</span></div><div class="stats"><span>◆ <b id="crystals">0</b></span><span>PTS <b id="score">0</b></span><span>VAGUE <b id="wave">1</b></span><span>LVL <b id="level">1</b></span></div></header>
 <main id="arena"><canvas id="game" aria-label="Arène de jeu"></canvas><div id="hud"><div class="pill hp-pill"><div class="hp-top"><span>PV VAISSEAU</span><b id="hp">100/100</b></div><div class="hp-track"><div id="hpfill"></div></div></div><div class="pill" id="sector">SECTEUR 01</div><div class="pill" id="waveEnemies">👾 10 RESTANTS</div><div class="pill hidden" id="tournamentClock">⏱️ 03:00</div><div class="pill hidden" id="comboBadge">🔥 COMBO x1</div></div><div id="bossbar"><div id="bossfill"></div></div>
-<div id="overlay"><section class="panel device-select" id="deviceSelect"><div class="device-kicker">CONFIGURATION DU SYSTÈME</div><div class="landing-emblem">✦</div><h1>NEON <span>OVERDRIVE</span></h1><p>Sur quel appareil joues-tu ?</p><div class="device-options"><button type="button" class="device-choice" id="chooseMobile"><span class="device-icon">▣</span><b>MOBILE</b><small>Fluidité maximale • effets allégés</small></button><button type="button" class="device-choice" id="chooseDesktop"><span class="device-icon">▰</span><b>ORDINATEUR</b><small>Graphismes détaillés • effets renforcés</small></button></div><small class="device-foot">Tu pourras modifier ce choix dans les réglages.</small></section><section class="panel landing-screen hidden" id="landingPanel">
+<div id="overlay"><section class="panel device-select" id="deviceSelect"><div class="device-kicker">CONFIGURATION DU SYSTÈME</div><div class="landing-emblem no-insignia" aria-label="Insigne Neon Overdrive"><span class="insignia-core">N</span><i></i></div><div class="device-kicker">N.O // FLIGHT SYSTEMS</div><h1>NEON <span>OVERDRIVE</span></h1><p class="device-prompt">CHOISIS TON POSTE DE PILOTAGE</p><div class="device-options"><button type="button" class="device-choice" id="chooseMobile"><span class="device-icon">▣</span><b>MOBILE</b><small>Fluidité maximale • effets allégés</small></button><button type="button" class="device-choice" id="chooseDesktop"><span class="device-icon">▰</span><b>ORDINATEUR</b><small>Graphismes détaillés • effets renforcés</small></button></div><small class="device-foot">Tu pourras modifier ce choix dans les réglages.</small></section><section class="panel landing-screen hidden" id="landingPanel">
 <div class="landing-stars" aria-hidden="true"></div>
 <div class="landing-content">
-<div class="landing-emblem">✦</div>
-<div class="landing-kicker"><span class="live-dot"></span> SYSTÈME EN LIGNE • SECTEUR NEON</div>
+<div class="landing-emblem no-insignia" aria-label="Insigne Neon Overdrive"><span class="insignia-core">N</span><i></i></div>
+<div class="landing-kicker"><span class="live-dot"></span> TRANSMISSION ACTIVE • SECTEUR NEON</div>
 <h1><span>NEON</span><strong>OVERDRIVE</strong></h1>
-<p>LA GALAXIE N’EST PAS ENCORE PERDUE.</p>
+<p>LA GALAXIE EST À REPRENDRE.</p>
 <button class="primary landing-play" id="landingPlay">JOUER <span>→</span></button>
 <small>SHOOT 'EM UP • VAGUES • BOSS</small>
 </div>
